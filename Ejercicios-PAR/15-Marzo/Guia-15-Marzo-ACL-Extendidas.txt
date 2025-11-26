@@ -1,0 +1,60 @@
+# 1 Bloqueo del 10.0.0.2 a 12.0.0.2
+
+	# Router 0
+	ip access-list extended ACL-1
+		deny ip host 10.0.0.2 host 12.0.0.2
+		permit ip any any
+
+	interface serial 2/0
+		ip access-group ACL-1 out
+
+# 2 Bloqueo ping a 10.0.0.100 y FTP a 12.0.0.100
+
+	#Router 0
+	ip access-list extended ACL-2.1
+		deny icmp host 10.0.0.100 any
+		permit ip any any
+
+	interface serial 2/0
+		ip access-group ACL-2.1 out
+
+	#Router 2
+	ip access-list extended ACL-2.2
+		deny tcp host 10.0.0.100 any eq 21
+		permit ip any any
+
+	interface serial 2/0
+		ip access-group ACL-2.2 out
+
+
+# 3 Hacer que la red 11.0.0.0/8 no tenga acceso web a 10.0.0.100
+
+	# Router 0
+	ip access-list extended ACL-3
+		deny tcp host 10.0.0.100 eq www 11.0.0.0 0.255.255.255
+		permit ip any any
+
+	interface serial 2/0
+		ip access-group ACL-3 out
+
+# 4 Hacer que 10.0.0.2 no tenga acceso FTP a 12.0.0.100 pero 10.0.0.3 si
+
+	# Router 0
+	ip access-list extended ACL-4
+		deny tcp host 10.0.0.2 host 12.0.0.100 eq ftp
+		permit tcp any any eq ftp
+		permit ip any any
+
+		interface serial 2/0
+			ip access-group ACL-4 out
+
+# 5 Hacer que el rango 12.0.0.2 y 12.0.0.3 no tenga acceso al server web, pero 12.0.0.100 si
+
+	# Router 0
+	ip access-list extended ACL-5
+		deny tcp host 10.0.0.100 eq www 12.0.0.2 0.0.0.1
+		permit tcp any any eq www
+		permit ip any any
+
+		interface serial 2/0
+			ip access-group ACL-5 out

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let text = "Este es un texto de prueba"
+        document.write("String normal: " + text + "<br>")
+        let length = text.length
+        document.write("Tamaño String: " + length + "<br>")
+        let substring = text.substring(4,10)
+        document.write("Caracteres de string: " + substring + "<br>")
+        let touppercase = text.toUpperCase();
+        document.write("texto mayusculas: " + touppercase + "<br>")
+        let text1 = "texto 1";
+        let text2 = "texto 2";
+        let text3 = text1.concat(" ", text2);
+        document.write("Concatenar: " + text3 + "<br>")
+        let split = text.split(" ")
+        document.write("convertir array: " + split + "<br>")
+        let ind = text.indexOf("es un")
+        document.write("posiciones: " + ind + "<br>")
+        let slice = text.slice(7, 13)
+        document.write("extraer subcadena: " + slice + "<br>")
+        let replace = text.replace("prueba", "sustitucion")
+        document.write("Sustituir: " + replace + "<br>")
+        let booltrue = text.includes("prueba");
+        let boolfalse = text.includes("truoenurd");
+        document.write("Booleanos sobre texto: " + booltrue + ", " + boolfalse)
+    </script>
+</body>
+</html>

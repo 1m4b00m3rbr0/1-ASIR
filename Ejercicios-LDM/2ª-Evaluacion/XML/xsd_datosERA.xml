@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<datos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="impresora3d.xsd">
+<impresoras3d>
+    <infoImpresora nombre="Voron 2" versionActual="Voron 2.4r2" tipo="FDM" fechaCreacion="2022-02-24">
+        <caracteristicas>
+            <caracteristica>Eje Z infinito</caracteristica>
+            <caracteristica>Gantry mejorada</caracteristica>
+            <caracteristica>Gantry flotante</caracteristica>
+        </caracteristicas>
+        <grupoDiseñador>
+            <nombre>Voron</nombre>
+        </grupoDiseñador>
+    </infoImpresora>
+    <infoGrupos>
+        <nombre>Voron</nombre>
+        <fechaCreacion>2015-01-01</fechaCreacion>
+        <descripcion>Grupo Open Source pilar representativo del mundo de las impresoras caseras</descripcion>
+        <impresorasRelacionadas>
+            <impresora>Voron Legacy</impresora>
+            <impresora>Voron 0</impresora>
+            <impresora>Voron 1</impresora>
+            <impresora>Voron Trident</impresora>
+            <impresora>Voron 2</impresora>
+        </impresorasRelacionadas>
+    </infoGrupos>
+    <infoComponentes>
+        <gantry>
+            <conductoresAB>
+                <componente nombre="Motores" descripcion="Se encargan de mover el eje X sobre el eje Y" />
+            </conductoresAB>
+            <ejeX>
+                <componente nombre="Correa" descripcion="Transmite el movimiento del motor al eje X" />
+            </ejeX>
+        </gantry>
+        <Z-zone>
+             <componente nombre="Plataforma de construcción" descripcion="Superficie donde se realizan las impresiones" />
+        </Z-zone>
+        <frontal>
+            <componente nombre="toolhead" descripcion="Dispositivo que funde y deposita el material de impresión" />
+        </frontal>
+        <electronica>
+            <componente nombre="Placa controladora" descripcion="Controla todos los aspectos eléctricos de la impresora" />
+        </electronica>
+    </infoComponentes>
+</impresoras3d>
+</datos>

@@ -1,0 +1,18 @@
+-- 6.   Codifica un procedimiento que reciba una cadena y la visualice al reves.
+
+SET SERVEROUTPUT ON;
+
+CREATE OR REPLACE PROCEDURE
+    INVIERTE_CADENA (CAD VARCHAR2)
+AS
+    INVERSA VARCHAR2(100):='';
+BEGIN
+    FOR I IN REVERSE 1 .. LENGTH(CAD) LOOP
+        INVERSA := INVERSA || SUBSTR (CAD, I, 1);
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE(INVERSA);
+END;
+
+BEGIN
+    INVIERTE_CADENA('HOLA');
+END;

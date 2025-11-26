@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var numero1 = parseInt(prompt("Dime un numero"));
+        var numero2 = parseInt(prompt("Dime otro numero"));
+        console.log("1.- Suma");
+        console.log("2.- Resta")
+        console.log("3.- Multiplicación")
+        console.log("4.- División")
+        console.log("5.- Módulo")
+        console.log("6.- Potencia")
+        var menu = prompt("Que quieres hacer?");
+        switch (menu) {
+            case "1":
+                resultado = numero1 + numero2;
+                document.write(resultado);
+                break;
+            case "2":
+                resultado = numero1 - numero2;
+                document.write(resultado);
+                break;
+            case "3":
+                resultado = numero1 * numero2;
+                document.write(resultado);
+                break;
+            case "4":
+                resultado = numero1 / numero2;
+                document.write(resultado);
+                break;
+            case "5":
+                resultado = numero1 % numero2;
+                document.write(resultado);
+                break;
+            case "6":
+                resultado = numero1 ** numero2;
+                document.write(resultado);
+                break;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+# 2 Que se puedan comunicar con un ordenador comun, pero no entre ellas
+
+	# Para grupo morado
+
+		ip access-list standard ACL-70
+			deny 11.0.0.0 0.0.0.255
+			deny 12.0.0.0 0.0.0.255
+			permit any
+
+		interface fastEthernet 0/0.70
+			ip access-group ACL-70 out
+
+	# Para grupo verde
+
+		ip access-list standard ACL-60
+			deny 10.0.0.0 0.0.0.255
+			deny 12.0.0.0 0.0.0.255
+			permit any
+
+		interface fastEthernet 0/0.60
+			ip access-group ACL-60 out
+
+	# Para grupo amarillo
+
+		ip access-list standard ACL-50
+			deny 10.0.0.0 0.0.0.255
+			deny 11.0.0.0 0.0.0.255
+			permit any
+
+		interface fastEthernet 0/0.50
+			ip access-group ACL-50 out

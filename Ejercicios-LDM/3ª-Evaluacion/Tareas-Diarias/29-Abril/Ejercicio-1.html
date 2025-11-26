@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let num1 = parseInt(prompt("Di un numero"));
+        let num2 = parseInt(prompt("Di otro numero"));
+        function esMultiplo(num1, num2) {
+            let multiplo;
+            if (num1 % num2 ===0 || num2 % num1 ===0) {
+                multiplo = true;
+            } else {
+                multiplo = false;
+            };
+            return multiplo;
+        };
+
+        document.write(esMultiplo(num1, num2));
+    </script>
+</body>
+</html>

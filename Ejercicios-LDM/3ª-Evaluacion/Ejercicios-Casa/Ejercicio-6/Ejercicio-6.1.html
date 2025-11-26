@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const frutas = ["platano", "naranja", "manzana", "mango"];
+    document.write(frutas);
+    document.write('<br>');
+    frutas.pop();
+    document.write(frutas);
+    document.write('<br>');
+
+    frutas.push("sandia");
+    document.write(frutas);
+    document.write('<br>');
+
+    frutas.sort();
+    document.write(frutas);
+    document.write('<br>');
+
+    frutas.reverse();
+    document.write(frutas);
+    document.write('<br>');
+
+    let texto = "<ul>";
+    frutas.forEach(funcion);
+    texto += "</ul>";
+    function funcion(valor) {
+        texto += "<li>" + valor + "</li>";
+    } 
+    document.write(texto)
+    document.write('<br>');
+
+let eliminados = frutas.splice(1, 2);
+document.write(eliminados); // ["Banana", "Cereza"]
+
+</script>
+</body>
+</html>

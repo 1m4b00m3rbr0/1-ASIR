@@ -1,0 +1,65 @@
+# Configurar OSPF multiarea
+
+    # Router 1
+    enable
+        configure terminal
+            router ospf 100
+                router-id 1.1.1.1
+                network 10.1.1.0 0.0.0.255 area 1
+                network 10.1.2.0 0.0.0.255 area 1
+                network 192.168.10.0 0.0.0.3 area 0
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 100
+                router-id 2.2.2.2
+                network 192.168.10.0 0.0.0.3 area 0
+                network 192.168.10.4 0.0.0.3 area 0
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 100
+                router-id 3.3.3.3
+                network 192.168.1.0 0.0.0.255 area 2
+                network 192.168.2.0 0.0.0.255 area 2
+                network 192.168.10.4 0.0.0.3 area 0
+
+# Multi area distantes
+
+    # Router 0
+    enable
+        configure terminal
+            router ospf 100
+                router-id 1.1.1.1
+                network 192.168.4.0 0.0.0.63 area 0
+                network 12.96.0.0 0.31.255.255 area 0
+                network 12.0.0.0 0.31.255.255 area 0
+
+    # Router 1
+    enable
+        configure terminal
+            router ospf 100
+                router-id 2.2.2.2
+                network 192.168.4.64 0.0.0.63 area 1
+                network 12.32.0.0 0.31.255.255 area 2
+                network 12.0.0.0 0.31.255.255 area 0
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 100
+                router-id 4.4.4.4
+                network 192.168.4.192 0.0.0.63 area 3
+                network 12.96.0.0 0.31.255.255 area 0
+                network 12.64.0.0 0.31.255.255 area 2
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 100
+                router-id 3.3.3.3
+                network 192.168.4.128 0.0.0.63 area 2
+                network 12.32.0.0 0.31.255.255 area 2
+                network 12.64.0.0 0.31.255.255 area 2

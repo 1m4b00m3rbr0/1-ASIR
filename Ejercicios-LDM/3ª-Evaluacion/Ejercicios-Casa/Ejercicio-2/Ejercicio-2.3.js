@@ -1,0 +1,2 @@
+/* 3.- Construye un código HTML5 el cual mediante la utilización de un script en Javascript muestre en pantalla al usuario un mensaje de tipo alerta, otro de tipo prompt y otro de tipo confirm. El primero irá codificado en la parte head del documento, el segundo en la parte body y el tercero en un fichero externo de confirm.js */
+alert("Alerta apartado 2.3.3 en otro documento");

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const titulo = prompt('Introduce el título de una película:');
+        let sinopsis;
+        switch (titulo) {
+            case 'El Padrino':
+                sinopsis = 'La envejecida patriarca de una dinastía del crimen organizado decide transferir su puesto a uno de sus subalternos.';
+                break;
+            case 'Forrest Gump':
+                sinopsis = 'La historia de Forrest Gump, un hombre con un coeficiente intelectual bajo y un corazón de oro, y sus aventuras extraordinarias a lo largo de la historia de Estados Unidos.';
+                break;
+            case 'Origen':
+                sinopsis = 'Un ladrón que roba secretos corporativos mediante el uso de la tecnología de compartir sueños, tiene la oportunidad de redimirse.';
+                break;
+            case 'Interstellar':
+                sinopsis = 'Un equipo de exploradores viaja a través de un agujero de gusano en el espacio en un intento de asegurar la supervivencia de la humanidad.';
+                break;
+            default:
+                sinopsis = 'Lo siento, no tenemos una descripción para esa película.';
+        }
+        document.write(sinopsis);
+    </script>
+</body>
+
+</html>

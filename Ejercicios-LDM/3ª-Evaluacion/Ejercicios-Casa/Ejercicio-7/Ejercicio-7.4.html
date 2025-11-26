@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let importe= parseInt(prompt("Dime cuanto ha sido el total"));
+        if (importe >= 100){
+            importe= importe * 0.8;
+        } else if (importe >= 50){
+            importe= importe * 0.85;
+        } else if (importe >= 20){
+            importe= importe * 0.9;
+        }
+        document.write(importe)
+    </script>
+</body>
+</html>

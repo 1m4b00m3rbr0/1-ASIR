@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let cambio = prompt("Dime un numero menor de 50")
+        // Convertir el input a un número
+        cambio = parseInt(cambio);
+
+        // Verifica si el número es válido y menor de 50
+        if (!isNaN(cambio) && cambio > 0 && cambio < 50) {
+        // Calcula la cantidad de cada billete y moneda
+        let billetes20 = Math.floor(cambio / 20);
+        cambio -= billetes20 * 20;
+        let billetes10 = Math.floor(cambio / 10);
+        cambio -= billetes10 * 10;
+        let billetes5 = Math.floor(cambio / 5);
+        cambio -= billetes5 * 5;
+        let monedas2 = Math.floor(cambio / 2);
+        cambio -= monedas2 * 2;
+        let monedas1 = cambio;
+        document.write("Billetes de 20: " + billetes20 + "<br>" + "Billetes de 10: " + billetes10 + "<br>" + "Billetes de 5: " + billetes5 + "<br>" + "Monedas de 2: " + monedas2 + "<br>" + "Monedas de 1: " + monedas1 + "<br>")
+        } else {
+        alert("Por favor, introduce un número válido menor de 50.");
+        }
+    </script>
+</body>
+</html>

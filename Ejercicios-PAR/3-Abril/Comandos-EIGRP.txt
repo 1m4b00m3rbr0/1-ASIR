@@ -1,0 +1,45 @@
+# Activar EIGRP
+
+# Si tenemos EIGRP ya activo, lo podemos desactivar mediante:
+
+    enable
+        configure terminal
+            no router eigrp 100
+
+# En router A hacemos estos comandos, lo que hacen es entrar a EIGRP y activar EIGRP para sus redes adyascentes 
+
+    # Router A
+    enable
+        configure terminal
+            router eigrp 100
+                # Comunicativa entre routers A-B 10.0.0.4/30
+                network 10.0.0.4    0.255.255.255
+                # Comunicativa entre routers A-C 10.0.0.0/30
+                network 10.0.0.0    0.255.255.255
+                # Red adyacente de equipos
+                network 80.80.80.0  0.0.0.3
+
+# Y repetimos en el resto de Routers
+
+    # Router B
+    enable
+        configure terminal
+            router eigrp 100
+                # Comunicativa entre routers B-A 10.0.0.4/30
+                network 10.0.0.4    0.255.255.255
+                # Comunicativa entre routers B-C 10.0.0.8/30
+                network 10.0.0.8    0.255.255.255
+                # Red adyacente de equipos
+                network 172.16.1.0  0.0.0.255
+                network 172.16.2.0  0.0.0.255
+
+    # Router C
+    enable
+        configure terminal
+            router eigrp 100
+                # Comunicativa entre routers C-B 10.0.0.8/30
+                network 10.0.0.8    0.255.255.255
+                # Comunicativa entre routers C-A 10.0.0.0/30
+                network 10.0.0.0    0.255.255.255
+                # Red adyacente de equipos
+                network 192.168.1.0 0.0.0.255

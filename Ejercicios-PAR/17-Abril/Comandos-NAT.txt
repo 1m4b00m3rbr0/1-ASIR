@@ -1,0 +1,43 @@
+# Ejercicio 1
+
+    # Router 0
+    enable
+        configure terminal
+            ip nat inside source static 192.168.1.2 18.50.50.50
+            ip nat outside source static 192.168.1.4 18.50.50.51
+            interface fa 0/0
+                ip nat inside
+            interface fa 1/0
+                ip nat outside
+        show ip nat translations
+
+# Ejercicio 2
+
+    # Router 0
+    enable
+        configure terminal
+            ip access-list standard IPSINTERNAS
+                permit any
+                ip nat pool IPSEXTERNAS 18.0.0.30 18.0.0.130 netmask 255.0.0.0
+                ip nat inside source list IPSINTERNAS pool IPSEXTERNAS
+        interface fa0/0 
+            ip nat inside
+        interface fa1/0 
+            ip nat outside
+        show ip nat translations
+        # BORRAR TABLA NAT
+        clear ip nat translations
+
+# Ejercicio 3
+
+    # Router 0
+    enable
+        configure terminal
+            ip access-list standard 10
+                permit 18.0.0.0 0.255.255.255
+                ip nat pool pool-1 18.100.100.100 18.100.100.100 netmask 255.0.0.0
+                ip nat inside source list 10 pool pool-1 overload
+            interface fastEthernet 0/0
+                ip nat inside
+            interface fastEthernet 1/0
+                ip nat outside

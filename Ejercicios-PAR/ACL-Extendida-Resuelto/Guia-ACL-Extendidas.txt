@@ -1,0 +1,90 @@
+# 1 Bloquear acceso entre 2 servidores
+
+	ip access-list extended ACL
+		deny ip host 20.20.20.20 host 30.30.30.30
+		permit ip any any
+
+	interface fa 0/0
+		ip access-group ACL out
+
+# 2 Bloquear equipos pero permitir servidores
+
+	ip access-list extended ACL
+		# Deniega IP 20 y la siguiente a esta, permite el resto
+		deny ip 20.0.0.20 0.0.0.1 30.0.0.30 0.0.0.1
+		permit ip any any
+	
+	interface fa 0/0
+		ip access-group ACL out
+
+# 3 Bloquea ping a todo, pero otros protocolos si van
+
+	ip access-list extended ACL
+		deny icmp any any
+		permit ip any any
+
+	interface fa 0/0
+		ip access-group ACL out
+
+# 4 Denegar ping a los servidores pero permitirlo al resto
+
+	ip access-list extended ACL
+		deny icmp any host 30.30.30.30
+		deny icmp host 20.20.20.20 any
+		permit ip any any
+
+	interface fa 0/0
+		ip access-group ACL out
+
+# 5 Bloqueo ping entre VLANs pero permitir servidores, ahora son 3 grupos
+
+	ip access-list extended BLOQUEO40
+		deny icmp host 20.20.20.20 host 40.40.40.40
+		deny icmp host 30.30.30.30 host 40.40.40.40
+		permit ip any any
+
+	ip access-list extended BLOQUEO30
+		deny icmp host 20.20.20.20 host 30.30.30.30
+		deny icmp host 40.40.40.40 host 30.30.30.30
+		permit ip any any
+
+	ip access-list extended BLOQUEO20
+		deny icmp host 40.40.40.40 host 20.20.20.20
+		deny icmp host 30.30.30.30 host 20.20.20.20
+		permit ip any any
+
+	interface FastEthernet0/0
+		ip access-group BLOQUEO20 out
+
+	interface Ethernet0/1
+		ip access-group BLOQUEO30 out
+
+	interface FastEthernet0/2
+		ip access-group BLOQUEO40 out
+
+# 6 Uno de los servidores no podra acceder al servidor web del otro
+
+	ip access-list extended ACL
+		deny tcp host 20.20.20.20 host 30.30.30.30 eq www
+		permit ip any any
+
+	interface fa 0/0
+		ip access-group ACL out
+
+# 7 Bloquear el acceso de un servidor a otro en los protocolos FTP y HTTP
+
+	ip access-list extended ACL
+		deny tcp host 20.20.20.20 host 30.30.30.30 eq www
+		deny tcp host 20.20.20.20 host 30.30.30.30 eq ftp
+
+	interface fa 0/0
+		ip access-group ACL out
+
+# 8 Bloquear acceso de 20.0.0.20 a cualquier servicio web por el puerto 80
+
+	ip access-list extended ACL
+		deny tcp host 20.0.0.20 any eq www
+		permit ip any any
+
+	interface fa 0/0
+		ip access-group ACL out

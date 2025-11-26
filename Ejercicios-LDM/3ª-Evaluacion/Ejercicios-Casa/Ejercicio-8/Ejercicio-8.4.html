@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        console.log("MENÚ DEL JUEGO DE AVENTURAS");
+        console.log("1. Comenzar nueva partida");
+        console.log("2. Cargar partida");
+        console.log("3. Ver puntuaciones más altas");
+        console.log("4. Salir");
+        let menu= prompt("¿Qué te gustaría hacer? Introduce el número de tu elección");
+        switch (menu) {
+            case '1':
+                alert('Comenzando una nueva partida...');
+                break;
+            case '2':
+                alert('Cargando partida...');
+                break;
+            case '3':
+                alert('Las puntuaciones más altas son...');
+                break;
+            case '4':
+                alert('Saliendo del juego. ¡Gracias por jugar!');
+                break;
+            default:
+                alert('Por favor, introduce una opción válida.');
+        }
+
+
+    </script>
+</body>
+
+</html>

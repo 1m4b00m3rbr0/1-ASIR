@@ -1,0 +1,61 @@
+    <!ELEMENT impresoras3d (infoImpresora, infoGrupos, infoComponentes)>
+    
+    <!ELEMENT infoImpresora (caracteristicas, grupoDiseñador)>
+    <!ATTLIST infoImpresora 
+        nombre CDATA #REQUIRED
+        versionActual CDATA #REQUIRED
+        tipo NMTOKEN #REQUIRED
+        fechaCreacion NMTOKEN #REQUIRED
+    >
+
+    <!ELEMENT caracteristicas (caracteristica+)>
+    <!ELEMENT caracteristica (#PCDATA)>
+
+    <!ELEMENT grupoDiseñador (nombre)>
+    <!ELEMENT nombre (#PCDATA)>
+
+    <!ELEMENT infoGrupos (nombre, fechaCreacion, descripcion, impresorasRelacionadas)>
+    <!ELEMENT fechaCreacion (#PCDATA)>
+    <!ELEMENT descripcion (#PCDATA)>
+    <!ELEMENT impresorasRelacionadas (impresora+)>
+    <!ELEMENT impresora (#PCDATA)>
+
+    <!ELEMENT infoComponentes (gantry, Z-zone, frontal, electronica)>
+    
+    <!ELEMENT gantry (conductoresAB, ejeX)>
+    <!ELEMENT conductoresAB (componente)>
+    <!ELEMENT componente EMPTY>
+    <!ATTLIST componente
+        nombre CDATA #REQUIRED
+        descripcion CDATA #REQUIRED
+    >
+
+    <!ELEMENT ejeX (componente)>
+    <!ELEMENT Z-zone (componente)>
+    <!ELEMENT frontal (componente)>
+    <!ELEMENT electronica (componente)>
+    
+    <!ELEMENT entidad EMPTY>
+    <!ATTLIST entidad
+        nombre CDATA #REQUIRED
+        valor CDATA #REQUIRED
+    >
+
+    <!ELEMENT opcion (#PCDATA)>
+    <!ELEMENT eleccion (opcion+)>
+
+    <!ELEMENT secuencia (caracteristica*, nombre, grupoDiseñador)>
+
+    <!ELEMENT atributos (atributo1, atributo2, atributo3)>
+    <!ELEMENT atributo1 EMPTY>
+    <!ATTLIST atributo1
+        nombre CDATA #REQUIRED
+    >
+    <!ELEMENT atributo2 EMPTY>
+    <!ATTLIST atributo2
+        valor CDATA #REQUIRED
+    >
+    <!ELEMENT atributo3 EMPTY>
+    <!ATTLIST atributo3
+        tipo (valor1 | valor2 | valor3) #REQUIRED
+    >

@@ -1,0 +1,70 @@
+# 1.1 	Denegar salida de PC0
+# 	Creo la ACL en el Router 0
+
+		ip access-list extended ACL-1.1
+
+# 	Pongo las reglas a esa ACL
+
+		deny ip any host 10.0.0.2
+		permit ip any any
+
+# 	Entramos a la interfaz a la que vamos a poner el ACL 
+# 	y ponemos que niegue esa ACL en salida
+
+		interface fa 0/0
+		ip access-group ACL-1.1 out
+
+
+# 1.2 	Denegar comunicacion Red 11.0.0.0/8 con la 12.0.0.0/8
+# 	Creo la ACL en el Router 1
+
+		ip access-list extended ACL-1.2
+
+
+# 	Pongo las reglas a esa ACL
+
+		deny  ip 11.0.0.0 0.255.255.255 12.0.0.0 0.255.255.255
+		permit ip 10.0.0.0 0.255.255.255 11.0.0.0 0.255.255.255
+
+# 	Entramos a la interfaz a la que vamos a poner el ACL 
+# 	y ponemos que niegue esa ACL en salida
+
+		interface fastEthernet 0/0
+		ip access-group ACL-1.2 out
+
+# 1.3 	Denegar de la 10.0.0.1/8 a 10.0.0.5/8
+# 	No consigo hacerla funcionar, he probado a hacerla funcionar con:
+
+		ip access-list extended ACL-1.3
+		deny ip host 10.0.0.5 host 10.0.0.1
+		permit ip any any
+
+		interface fastEthernet 0/0
+		ip access-group ACL-1.3 in
+
+# 2.1 	Hacer una ACL que entre las VLANs no se vean
+
+		ip access-list extended ACL-2.1
+		deny ip any any
+
+# 	Ahora asigno la ACL a cada puerto de VLAN
+
+		interface fastEthernet 0/0.50
+		ip access-group  ACL-2.1 out
+
+		interface fastEthernet 0/0.60
+		ip access-group  ACL-2.1 out
+
+		ip access-group  ACL-2.1 out
+		interface fastEthernet 0/0.70
+
+# 3.1 	Hacer que 192.168.20.0 - 192.168.23.0 no se pueda comunicar
+#	con el exterior
+
+		ip access-list extended ACL-3.1
+		deny ip any any
+
+#	Asigno la ACL al puerto correcto
+
+		interface serial 0/0/0
+		ip access-group ACL-3.1 out

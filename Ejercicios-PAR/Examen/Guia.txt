@@ -1,0 +1,292 @@
+# Ejercicio 1
+
+    # Router 1
+    enable
+        configure terminal
+            router eigrp 30
+                network 10.0.0.0 31.255.255.255
+                network 11.0.0.8 7.255.255.255
+                network 11.0.0.0 7.255.255.255
+            no auto-summary
+
+    # Router 2
+    enable
+        configure terminal
+            router eigrp 30
+                network 10.0.0.32 31.255.255.255
+                network 11.0.0.16 7.255.255.255
+                network 11.0.0.0 7.255.255.255
+            no auto-summary
+
+    # Router 3
+    enable
+        configure terminal
+            router eigrp 30
+                network 11.0.0.8 7.255.255.255
+                network 11.0.0.32 7.255.255.255
+                network 11.0.0.24 7.255.255.255
+            no auto-summary
+
+    # Router 4
+    enable
+        configure terminal
+            router eigrp 30
+                network 11.0.0.40 7.255.255.255
+                network 10.0.0.64 31.255.255.255
+                network 11.0.0.24 7.255.255.255
+            no auto-summary
+
+    # Router 5
+    enable
+        configure terminal
+            router eigrp 30
+                network 11.0.0.16 7.255.255.255
+                network 10.0.0.96 31.255.255.255
+                network 11.0.0.64 7.255.255.255
+                network 11.0.0.32 7.255.255.255
+            no auto-summary
+
+# Ejercicio 2
+
+    # Router1
+    enable
+        configure terminal
+            router ospf 20
+                router-id 1.1.1.1
+                network 10.0.0.0 0.255.255.255 area 25
+                network 11.0.0.8 0.255.255.255 area 25
+                network 11.0.0.0 0.255.255.255 area 25
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 20
+                router-id 2.2.2.2
+                network 10.0.0.32 0.255.255.255 area 25
+                network 11.0.0.16 0.255.255.255 area 25
+                network 11.0.0.0 0.255.255.255 area 25
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 20
+                router-id 3.3.3.3
+                network 11.0.0.8 0.255.255.255 area 25
+                network 11.0.0.32 0.255.255.255 area 25
+                network 11.0.0.24 0.255.255.255 area 25
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 4
+    enable
+        configure terminal
+            router ospf 20
+                router-id 4.4.4.4
+                network 11.0.0.40 0.255.255.255 area 25
+                network 10.0.0.64 0.255.255.255 area 25
+                network 11.0.0.24 0.255.255.255 area 25
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 5
+    enable
+        configure terminal
+            router ospf 20
+                router-id 5.5.5.5
+                network 11.0.0.16 0.255.255.255 area 25
+                network 10.0.0.96 0.255.255.255 area 25
+                network 11.0.0.64 0.255.255.255 area 25
+                network 11.0.0.32 0.255.255.255 area 25
+                exit
+            exit
+            clear ip ospf process
+
+# Ejercicio 3
+
+    # Router1
+    enable
+        configure terminal
+            router ospf 20
+                router-id 1.1.1.1
+                network 10.0.0.0 0.255.255.255 area 25
+                network 11.0.0.8 0.255.255.255 area 25
+                network 11.0.0.0 0.255.255.255 area 25
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 20
+                router-id 2.2.2.2
+                ip ospf message-digest-key 1 md5 examen 
+                network 10.0.0.32 0.255.255.255 area 25
+                network 11.0.0.16 0.255.255.255 area 25
+                network 11.0.0.0 0.255.255.255 area 25
+                area 25 authentication message-digest
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 2/0
+                ip ospf message-digest-key 1 md5 examen
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 20
+                router-id 3.3.3.3
+                network 11.0.0.8 0.255.255.255 area 25
+                network 11.0.0.32 0.255.255.255 area 25
+                network 11.0.0.24 0.255.255.255 area 25
+                area 25 authentication message-digest
+            interface fastEthernet 0/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 2/0
+                ip ospf message-digest-key 1 md5 examen
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 4
+    enable
+        configure terminal
+            router ospf 20
+                router-id 4.4.4.4
+                network 11.0.0.40 0.255.255.255 area 25
+                network 10.0.0.64 0.255.255.255 area 25
+                network 11.0.0.24 0.255.255.255 area 25
+                area 25 authentication message-digest
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 3/0
+                ip ospf message-digest-key 1 md5 examen
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 5
+    enable
+        configure terminal
+            router ospf 20
+                router-id 5.5.5.5
+                network 11.0.0.16 0.255.255.255 area 25
+                network 10.0.0.96 0.255.255.255 area 25
+                network 11.0.0.64 0.255.255.255 area 25
+                network 11.0.0.32 0.255.255.255 area 25
+                area 25 authentication message-digest
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 2/0
+                ip ospf message-digest-key 1 md5 examen
+            interface fastEthernet 3/0
+                ip ospf message-digest-key 1 md5 examen
+                exit
+            exit
+            clear ip ospf process
+
+# Ejercicio 4
+
+    # Router 0
+    enable
+        configure terminal
+            router ospf 50
+                router-id 1.1.1.1
+                network 10.0.0.0 0.255.255.255 area 0
+                network 130.10.0.0 0.0.0.255 area 0
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 1
+    enable
+        configure terminal
+            router ospf 50
+                router-id 2.2.2.2
+                network 130.10.0.0 0.0.0.255 area 0
+                network 12.0.0.0 0.255.255.255 area 0
+                network 130.10.0.16 0.0.0.255 area 1
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 50
+                router-id 3.3.3.3
+                network 11.0.0.8 0.255.255.255 area 1
+                network 130.10.0.32 0.0.0.255 area 1
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 50
+                router-id 4.4.4.4
+                network 130.10.0.32 0.0.0.255 area 1
+                network 130.10.0.16 0.0.0.255 area 1
+                network 130.10.0.48 0.0.0.255 area 1
+                network 14.0.0.0 0.255.255.255 area 1
+                exit
+            exit
+        clear ip ospf process
+
+    # Router 4
+    enable
+        configure terminal
+            router ospf 50
+                router-id 5.5.5.5
+                network 130.10.0.48 0.0.0.255 area 1
+                network 13.0.0.0 0.255.255.255 area 2
+                exit
+            exit
+        clear ip ospf process
+
+# Ejercicio 5.1
+
+    # Router 4
+        ip access-list standard ACL
+            deny 13.0.0.0 0.255.255.255
+        interface fastEthernet 1/0
+            ip access-group ACL in
+
+# Ejercicio 5.2
+
+    # Router 0
+        ip access-list standard ACL
+            deny 10.0.0.1 0.255.255.255
+        interface fastEthernet 0/0
+            ip access-group ACL out
+
+# Ejercicio 5.3
+
+    # Router 1
+        ip access-list extended ACL
+            deny tcp host 12.0.0.1 eq ftp any
+            permit ip any any
+        interface fastEthernet 0/0
+            ip access-group ACL in
+
+# Ejercicio 5.4
+
+    # Router 2
+        ip access-list extended ACL
+            deny tcp host 11.0.0.1 eq www any
+            permit ip any any
+        interface fastEthernet 1/0
+            ip access-group ACL out

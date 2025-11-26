@@ -1,0 +1,14 @@
+# Enseña los protocolos de comunicacion
+
+	show ip protocols
+
+# Enseña la configuracion del router
+
+	show ip route
+
+# Para poder usar RIP(V2) Haremos en el router estos comandos
+
+	enable
+		router rip
+			version 2
+			no auto-summary

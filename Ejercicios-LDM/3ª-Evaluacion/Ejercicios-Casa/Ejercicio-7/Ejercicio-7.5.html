@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let trimestre1= parseInt(prompt("Dime cuanto saco en el primer trimestre"));
+        let trimestre2= parseInt(prompt("Dime cuanto saco en el segundo trimestre"));
+        let trimestre3 = parseInt(prompt("Y en el ultimo?"));
+        media = (trimestre1 + trimestre2 + trimestre3) / 3;
+        if (media > 5){
+            document.write("Has suspendido la asignatura");
+        } else if (media > 7){
+            document.write("Has aprobado por los pelos");
+        } else if (media < 9){
+            document.write("Bien Hecho, tienes un notable")
+        } else if (media >= 9){
+            document.write("Tienes un sobresaliente")
+        }
+    </script>
+</body>
+</html>

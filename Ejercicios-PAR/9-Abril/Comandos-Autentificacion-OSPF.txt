@@ -1,0 +1,37 @@
+# Poner autentificacion
+
+    # Router 1
+    enable
+        configure terminal
+            router ospf 1
+                area 0 authentication message-digest
+            interface fastEthernet 0/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 4/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 contraseña
+
+    # Router 2
+    enable
+        configure terminal
+            router ospf 1
+                area 0 authentication message-digest
+            interface fastEthernet 0/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 4/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 contraseña
+
+    # Router 3
+    enable
+        configure terminal
+            router ospf 1
+                area 0 authentication message-digest
+            interface fastEthernet 0/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 4/0
+                ip ospf message-digest-key 1 md5 contraseña
+            interface fastEthernet 1/0
+                ip ospf message-digest-key 1 md5 contraseña

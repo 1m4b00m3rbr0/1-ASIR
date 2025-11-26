@@ -1,0 +1,15 @@
+-- 12. 	Codificar un procedimiento que permita borrar un empleado cuyo número se pasará en la llamada.
+
+CREATE OR REPLACE PROCEDURE BORRAR_USR (USR_ID IN EMPLOYEES.EMPLOYEE_ID%TYPE)
+AS
+BEGIN
+	DELETE FROM EMPLOYEES WHERE EMPLOYEE_ID=USR_ID;
+END;
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+	IDTD NUMBER:= 10;
+BEGIN
+	BORRAR_USR(10);
+END;

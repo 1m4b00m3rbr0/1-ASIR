@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="tabla-container"></div>
+    <script>
+        let colum= parseInt(prompt("¿Cuantas columnas quieres?"));
+        let filas= parseInt(prompt("¿Cuantas filas quuieres?"));
+        function generarTabla() {
+            let html = '<table><caption>Tabla Generada</caption>';
+            html += '<tr><th></th>';
+            for (let col = 1; col <= colum; col++) {
+                html += `<th>${col}</th>`;
+            }
+            html += '</tr>';
+
+            for (let row = 1; row <= filas; row++) {
+                html += `<tr><th>${row}</th>`;
+                for (let col = 1; col <= colum; col++) {
+                    html += `<td>${col}-${row}</td>`;
+                }
+                html += '</tr>';
+            }
+
+            html += '</table>';
+
+            document.getElementById('tabla-container').innerHTML = html;
+        }
+
+        window.onload = generarTabla;
+    </script>
+</body>
+
+</html>

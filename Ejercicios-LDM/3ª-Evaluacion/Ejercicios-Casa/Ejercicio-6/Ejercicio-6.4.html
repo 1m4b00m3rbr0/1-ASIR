@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const alumno = ["Pepe", "Juan", "Pedro", "Miguel", "David"];
+        const notas = [6, 4, 7, 9, 1];
+        let nombre = prompt("¿Como se llama el alumno?");
+        const num = alumno.findIndex(n => n === nombre);
+        notaAlumno = notas[num];
+        document.write(nombre + " ha sacado un " + notaAlumno);
+    </script>
+</body>
+
+</html>

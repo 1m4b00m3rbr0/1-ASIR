@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    
+    <!-- Definición de tipos globales -->
+    <xs:simpleType name="nombreTipo">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="descripcionTipo">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="200"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:complexType name="componenteTipo">
+        <xs:attribute name="nombre" type="nombreTipo" use="required"/>
+        <xs:attribute name="descripcion" type="descripcionTipo" use="required"/>
+    </xs:complexType>
+    
+    <xs:complexType name="impresoraTipo">
+        <xs:sequence>
+            <xs:element name="caracteristicas">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="caracteristica" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="grupoDiseñador">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="nombre" type="nombreTipo"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="nombre" type="nombreTipo" use="required"/>
+        <xs:attribute name="versionActual" type="xs:string" use="required"/>
+        <xs:attribute name="tipo" type="xs:string" use="required"/>
+        <xs:attribute name="fechaCreacion" type="xs:date" use="required"/>
+    </xs:complexType>
+    
+    <xs:complexType name="infoGruposTipo">
+        <xs:sequence>
+            <xs:element name="nombre" type="nombreTipo"/>
+            <xs:element name="fechaCreacion" type="xs:date"/>
+            <xs:element name="descripcion" type="descripcionTipo"/>
+            <xs:element name="impresorasRelacionadas">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="impresora" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Elemento raíz y su contenido -->
+    <xs:element name="datos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="impresoras3d">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="infoImpresora" type="impresoraTipo"/>
+                            <xs:element name="infoGrupos" type="infoGruposTipo"/>
+                            <xs:element name="infoComponentes">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="gantry">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="conductoresAB" maxOccurs="2">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="componente" type="componenteTipo" maxOccurs="unbounded"/>
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element name="ejeX">
+                                                        <xs:complexType>
+                                                            <xs:sequence>
+                                                                <xs:element name="componente" type="componenteTipo"/>
+                                                            </xs:sequence>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="Z-zone">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="componente" type="componenteTipo"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="frontal">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="componente" type="componenteTipo"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="electronica">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="componente" type="componenteTipo"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+</xs:schema>

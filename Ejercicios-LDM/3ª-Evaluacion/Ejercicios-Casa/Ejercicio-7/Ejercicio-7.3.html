@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let n1 = parseInt(prompt("Ingresa el primer número:"));
+        let n2 = parseInt(prompt("Ingresa el segundo número:"));
+        let n3 = parseInt(prompt("Ingresa el tercer número:"));
+        const numeros = [n1, n2, n3];
+        numeros.sort(function (a, b) { return a - b; });
+        document.write("Los números ordenados de menor a mayor son: " + numeros.join(", "));
+    </script>
+</body>
+
+</html>

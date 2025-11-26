@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let DNI = prompt("Dime cual es tu DNI sin la letra");
+        const letras = "TRWAGMYFPDXBNJZSQVHLCKET";
+        divDNI = (DNI % 23);
+        letra = letras.charAt(divDNI);
+        document.write("La letra de tu DNI es " + letra);
+    </script>
+</body>
+</html>
